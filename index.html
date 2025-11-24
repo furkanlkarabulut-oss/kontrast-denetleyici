@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Kontrast Denetleyicisi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-area">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                    <path
+                        d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM12 4V20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4Z"
+                        fill="currentColor" />
+                </svg>
+                <h1>Kontrast<span class="highlight">Denetleyicisi</span></h1>
+            </div>
+            <button id="darkModeToggle" class="icon-button" aria-label="Koyu Modu Aç/Kapat">
+                <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <!-- Hero Input Section -->
+            <section class="hero-inputs">
+                <!-- Text Color Input -->
+                <div class="input-card" id="textColorCard">
+                    <label class="input-label">METİN RENGİ</label>
+                    <div class="color-control-wrapper">
+                        <div class="color-preview-large" id="textColorPreview" data-target="text"></div>
+                        <div class="input-details">
+                            <input type="text" id="textColorInput" class="color-text-input-large" value="#FFFFFF">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swap-container">
+                    <button id="swapColors" class="swap-button" title="Renkleri Değiştir">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Background Color Input -->
+                <div class="input-card" id="bgColorCard">
+                    <label class="input-label">ARKA PLAN RENGİ</label>
+                    <div class="color-control-wrapper">
+                        <div class="color-preview-large" id="bgColorPreview" data-target="bg"></div>
+                        <div class="input-details">
+                            <input type="text" id="bgColorInput" class="color-text-input-large" value="#000000">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results & Preview Section -->
+            <section class="results-container">
+                <!-- Live Preview -->
+                <div class="preview-box">
+                    <div class="box-header">
+                        <h3>CANLI ÖNİZLEME</h3>
+                        <select id="visionSimulation" class="minimal-select">
+                            <option value="normal">Normal Görünüm</option>
+                            <option value="protanopia">Protanopia (Kırmızı Körlüğü)</option>
+                            <option value="deuteranopia">Deuteranopia (Yeşil Körlüğü)</option>
+                            <option value="tritanopia">Tritanopia (Mavi Körlüğü)</option>
+                            <option value="achromatopsia">Monokrom (Tam Renk Körlüğü)</option>
+                        </select>
+                    </div>
+                    <div class="preview-content">
+                        <h1 class="preview-h1">Hızlı kahverengi tilki</h1>
+                        <p class="preview-p">Tembel köpeğin üzerinden atlar. İyi kontrast herkes için okunabilirliği
+                            artırır.</p>
+                        <div class="preview-components">
+                            <button class="preview-btn">Düğme Eylemi</button>
+                            <div class="preview-input">Giriş Alanı</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contrast Score -->
+                <div class="score-box">
+                    <div class="score-header">
+                        <h3>KONTRAST ORANI</h3>
+                        <div class="status-pill" id="overallStatus">MÜKEMMEL</div>
+                    </div>
+                    <div class="big-score">
+                        <span id="contrastRatio">21.00</span>
+                    </div>
+                    <div class="wcag-grid">
+                        <div class="wcag-item">
+                            <span class="wcag-label">Normal Metin</span>
+                            <span class="wcag-value" id="aaNormal">Geçer</span>
+                        </div>
+                        <div class="wcag-item">
+                            <span class="wcag-label">Büyük Metin</span>
+                            <span class="wcag-value" id="aaLarge">Geçer</span>
+                        </div>
+                        <div class="wcag-item">
+                            <span class="wcag-label">AAA Normal</span>
+                            <span class="wcag-value" id="aaaNormal">Geçer</span>
+                        </div>
+                        <div class="wcag-item">
+                            <span class="wcag-label">AAA Büyük</span>
+                            <span class="wcag-value" id="aaaLarge">Geçer</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Color Picker Popover -->
+        <div id="colorPickerPopover" class="color-picker-popover hidden">
+            <div class="picker-header">
+                <div class="picker-tabs">
+                    <button class="picker-tab active" data-tab="picker">Seçici</button>
+                    <button class="picker-tab" data-tab="palettes">Paletler</button>
+                </div>
+                <button id="closePicker" class="close-picker-btn">&times;</button>
+            </div>
+
+            <div class="picker-body">
+                <!-- Custom Picker Tab -->
+                <div class="picker-content active" id="tab-picker">
+                    <div class="saturation-area" id="saturationArea">
+                        <div class="saturation-white"></div>
+                        <div class="saturation-black"></div>
+                        <div class="saturation-cursor" id="saturationCursor"></div>
+                    </div>
+                    <div class="hue-area">
+                        <input type="range" min="0" max="360" class="hue-slider-custom" id="hueSlider">
+                    </div>
+
+                    <div class="picker-inputs">
+                        <div class="input-row">
+                            <label>HEX</label>
+                            <input type="text" id="pickerHexInput" maxlength="7">
+                        </div>
+                        <div class="input-row-group">
+                            <div class="input-row">
+                                <label>R</label>
+                                <input type="number" id="pickerRInput" min="0" max="255">
+                            </div>
+                            <div class="input-row">
+                                <label>G</label>
+                                <input type="number" id="pickerGInput" min="0" max="255">
+                            </div>
+                            <div class="input-row">
+                                <label>B</label>
+                                <input type="number" id="pickerBInput" min="0" max="255">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Palettes Tab -->
+                <div class="picker-content" id="tab-palettes">
+                    <div class="palettes-grid-large">
+                        <!-- Colors will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay for closing picker -->
+        <div id="pickerOverlay" class="picker-overlay hidden"></div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
